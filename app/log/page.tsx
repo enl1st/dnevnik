@@ -17,7 +17,7 @@ export default function LogPage() {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h1 className="text-xl font-semibold">Новая запись</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Новая запись</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Время уже стоит текущее. Остальное — по желанию: чем меньше трения, тем честнее данные.
         </p>

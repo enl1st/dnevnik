@@ -61,12 +61,13 @@ export default function TodayPage() {
     <div className="flex flex-col gap-5">
       <div className="flex items-end justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">
+          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
             {WEEKDAYS_SHORT[weekdayIndex(today)]}
           </p>
-          <h1 className="text-xl font-semibold">{formatDayLong(today)}</h1>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight">{formatDayLong(today)}</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Личный дневник, только на этом устройстве.</p>
         </div>
-        <Button asChild size="sm">
+        <Button asChild size="sm" className="shrink-0">
           <Link href="/log/">
             <Plus className="h-4 w-4" aria-hidden />
             Записать
@@ -75,18 +76,21 @@ export default function TodayPage() {
       </div>
 
       {vault.entries.length === 0 ? (
-        <Card className="p-5">
-          <h2 className="text-base font-medium">Начни с одной записи</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Запись занимает меньше 15 секунд: время уже стоит текущее, остальное — по желанию. Через
-            две недели появятся первые наблюдения.
-          </p>
-          <Button asChild className="mt-4">
-            <Link href="/log/">
-              Записать
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-          </Button>
+        <Card className="overflow-hidden p-0">
+          <div className="bg-gradient-to-br from-primary/12 via-transparent to-transparent p-5">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-primary">Первый шаг</p>
+            <h2 className="mt-2 text-lg font-semibold tracking-tight">Начни с одной записи</h2>
+            <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
+              Занимает меньше 15 секунд: время уже стоит текущее, остальное — по желанию. Через две
+              недели появятся первые наблюдения.
+            </p>
+            <Button asChild className="mt-4">
+              <Link href="/log/">
+                Записать
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </Button>
+          </div>
         </Card>
       ) : null}
 

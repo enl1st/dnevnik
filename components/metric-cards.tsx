@@ -16,9 +16,9 @@ function Metric({
 }) {
   return (
     <Card className="p-4">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tabular">{value}</p>
-      <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
+      <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
+      <p className="mt-2 text-2xl font-semibold tracking-tight tabular">{value}</p>
+      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{hint}</p>
     </Card>
   );
 }

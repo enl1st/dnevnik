@@ -49,7 +49,7 @@ export default function HistoryPage() {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h1 className="text-xl font-semibold">История</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">История</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {vault.entries.length} {pluralRu(vault.entries.length, 'запись', 'записи', 'записей')}. Любую
           можно изменить или удалить.

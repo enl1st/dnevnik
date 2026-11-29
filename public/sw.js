@@ -1,18 +1,20 @@
 /* Офлайн-оболочка. Никаких внешних запросов: только свой origin. */
-const VERSION = 'dnevnik-v1';
+const VERSION = 'dnevnik-v3';
+const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, '');
+const p = (path) => `${BASE}${path}`;
+
 const SHELL = [
-  '/',
-  '/today/',
-  '/log/',
-  '/history/',
-  '/insights/',
-  '/checkin/',
-  '/screening/',
-  '/science/',
-  '/settings/',
-  '/onboarding/',
-  '/manifest.webmanifest',
-  '/icon.svg',
+  p('/'),
+  p('/today/'),
+  p('/log/'),
+  p('/history/'),
+  p('/insights/'),
+  p('/checkin/'),
+  p('/screening/'),
+  p('/science/'),
+  p('/settings/'),
+  p('/manifest.webmanifest'),
+  p('/icon.svg'),
 ];
 
 self.addEventListener('install', (event) => {
@@ -40,25 +42,28 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Навигации: сеть первая, чтобы обновления доходили до телефона; кеш — запасной офлайн.
   if (request.mode === 'navigate') {
     event.respondWith(
-      caches.match(request, { ignoreSearch: true }).then((cached) => {
-        const network = fetch(request)
-          .then((response) => {
-            if (response.ok) {
-              const copy = response.clone();
-              caches.open(VERSION).then((cache) => cache.put(request, copy));
-            }
-            return response;
-          })
-          .catch(() => cached || caches.match('/today/'));
-        return cached || network;
-      }),
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(VERSION).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() =>
+          caches
+            .match(request, { ignoreSearch: true })
+            .then((cached) => cached || caches.match(p('/today/'))),
+        ),
     );
     return;
   }
 
-  if (url.pathname.startsWith('/_next/static/') || url.pathname.endsWith('.svg')) {
+  // Статика Next и иконки: кеш первый, но заполняем из сети.
+  if (url.pathname.includes('/_next/static/') || url.pathname.endsWith('.svg') || url.pathname.endsWith('.woff2')) {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;

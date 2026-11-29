@@ -51,7 +51,7 @@ export default function InsightsPage() {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h1 className="text-xl font-semibold">Анализ</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Анализ</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Связи внутри твоих данных за последние 90 дней. Это не выводы о причинах.
         </p>

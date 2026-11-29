@@ -17,7 +17,7 @@ export default function SciencePage() {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h1 className="text-xl font-semibold">Откуда цифры</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Откуда цифры</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Каждый тезис — с уровнем доказательности. Уровень «низкая» значит «данных мало», а не
           «наоборот».

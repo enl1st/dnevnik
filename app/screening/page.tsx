@@ -60,7 +60,7 @@ export default function ScreeningPage() {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h1 className="text-xl font-semibold">Короткий опросник</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Короткий опросник</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Шесть вопросов в духе критериев компульсивного поведения. Результат — не диагноз.
         </p>

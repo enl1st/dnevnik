@@ -77,7 +77,7 @@ export default function CheckinPage() {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h1 className="text-xl font-semibold">Недельный чек-ин</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Недельный чек-ин</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Неделя с {formatDayLong(weekStart)}. Три вопроса, десять секунд. Это единственный способ
           заметить дистресс, который не виден по числам.
