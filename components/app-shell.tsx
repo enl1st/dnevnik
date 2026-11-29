@@ -10,9 +10,9 @@ import { cn } from '@/lib/utils';
 const TABS = [
   { href: '/today/', label: 'Сегодня', icon: CalendarDays },
   { href: '/history/', label: 'История', icon: History },
-  { href: '/log/', label: 'Запись', icon: Plus, primary: true },
+  { href: '/log/', label: 'Записать', icon: Plus, primary: true },
   { href: '/insights/', label: 'Анализ', icon: LineChart },
-  { href: '/settings/', label: 'Ещё', icon: Settings },
+  { href: '/settings/', label: 'Настройки', icon: Settings },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -49,10 +49,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-background/95 backdrop-blur safe-bottom"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-border/50 bg-background/95 backdrop-blur safe-bottom"
         aria-label="Основная навигация"
       >
-        <div className="mx-auto grid w-full max-w-2xl grid-cols-5 px-2 pt-1">
+        <div className="mx-auto grid w-full max-w-2xl grid-cols-5 px-2 pt-1.5">
           {TABS.map((tab) => {
             const active = pathname === tab.href || pathname === tab.href.slice(0, -1);
             const Icon = tab.icon;
@@ -61,13 +61,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={tab.href}
                   href={tab.href}
-                  className="flex flex-col items-center gap-1 py-1"
+                  className="tap flex flex-col items-center gap-1 py-1"
                   aria-label={tab.label}
+                  aria-current={active ? 'page' : undefined}
                 >
                   <span
                     className={cn(
-                      'flex h-9 w-9 items-center justify-center rounded-full transition-colors',
-                      active ? 'bg-primary text-primary-foreground' : 'bg-primary/85 text-primary-foreground',
+                      'flex h-11 w-11 -translate-y-2 items-center justify-center rounded-full text-primary-foreground transition-transform',
+                      active
+                        ? 'bg-primary ring-2 ring-primary/40'
+                        : 'bg-primary/90 shadow-lg shadow-black/40',
                     )}
                   >
                     <Icon className="h-5 w-5" aria-hidden />
@@ -82,11 +85,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href={tab.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex flex-col items-center gap-1 py-2 text-[11px] transition-colors',
+                  'tap flex flex-col items-center gap-1 rounded-xl py-2 text-[11px] transition-colors',
                   active ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
-                <Icon className="h-5 w-5" aria-hidden />
+                <span
+                  className={cn(
+                    'flex h-8 w-8 items-center justify-center rounded-full transition-colors',
+                    active ? 'bg-primary/15' : 'bg-transparent',
+                  )}
+                >
+                  <Icon className="h-5 w-5" aria-hidden />
+                </span>
                 {tab.label}
               </Link>
             );

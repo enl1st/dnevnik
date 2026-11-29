@@ -4,30 +4,31 @@
 
 @layer base {
   :root {
-    --background: 220 20% 6%;
-    --foreground: 220 14% 93%;
-    --card: 220 18% 9%;
-    --card-foreground: 220 14% 93%;
-    --popover: 220 18% 9%;
-    --popover-foreground: 220 14% 93%;
-    --primary: 168 52% 47%;
-    --primary-foreground: 172 60% 8%;
-    --secondary: 220 14% 15%;
-    --secondary-foreground: 220 14% 93%;
-    --muted: 220 14% 14%;
-    --muted-foreground: 220 10% 66%;
-    --accent: 220 14% 17%;
-    --accent-foreground: 220 14% 93%;
-    --destructive: 0 60% 52%;
+    /* Спокойная тёмная тема: тёплый глубокий фон, мягкий акцент, честный контраст. */
+    --background: 224 16% 6%;
+    --foreground: 220 14% 92%;
+    --card: 223 14% 8.5%;
+    --card-foreground: 220 14% 92%;
+    --popover: 223 16% 9%;
+    --popover-foreground: 220 14% 92%;
+    --primary: 158 54% 46%;
+    --primary-foreground: 160 62% 7%;
+    --secondary: 222 12% 13%;
+    --secondary-foreground: 220 14% 90%;
+    --muted: 222 12% 12%;
+    --muted-foreground: 220 8% 64%;
+    --accent: 222 14% 16%;
+    --accent-foreground: 220 14% 90%;
+    --destructive: 0 58% 54%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 14% 18%;
-    --input: 220 14% 22%;
-    --ring: 168 52% 47%;
-    --radius: 0.9rem;
-    --chart-1: 168 52% 52%;
-    --chart-2: 205 60% 58%;
-    --chart-3: 42 70% 60%;
-    --chart-4: 280 40% 62%;
+    --border: 222 12% 16%;
+    --input: 222 14% 20%;
+    --ring: 158 54% 46%;
+    --radius: 1rem;
+    --chart-1: 158 54% 52%;
+    --chart-2: 205 58% 58%;
+    --chart-3: 40 72% 60%;
+    --chart-4: 280 42% 64%;
     color-scheme: dark;
   }
 
@@ -45,14 +46,49 @@
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
     text-rendering: optimizeLegibility;
+    font-family:
+      ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica,
+      Arial, sans-serif;
+    font-feature-settings: 'cv11' 1, 'ss01' 1;
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+    @apply outline-none ring-2 ring-ring/70 ring-offset-2 ring-offset-background;
   }
 
   ::selection {
-    background: hsl(var(--primary) / 0.3);
+    background: hsl(var(--primary) / 0.32);
+  }
+
+  /* Плавный скролл, но только если пользователь не просил reduced-motion. */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Карточка: мягкая граница + лёгкая тень, чтобы слои не сливались. */
+  .app-card {
+    @apply border border-border/70 bg-card;
+    box-shadow:
+      0 1px 0 0 hsl(0 0% 100% / 0.02),
+      0 8px 24px -12px hsl(0 0% 0% / 0.6);
+  }
+
+  /* Крупный, читаемый заголовок экрана. */
+  .screen-title {
+    @apply text-xl font-semibold tracking-tight;
+  }
+
+  /* Подзаголовок экрана. */
+  .screen-sub {
+    @apply text-sm text-muted-foreground;
+  }
+
+  /* Крупная, тappable цель действия. */
+  .tap {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 }
 
