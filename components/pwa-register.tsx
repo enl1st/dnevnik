@@ -2,18 +2,36 @@
 
 import { useEffect } from 'react';
 
+/**
+ * Гарантируем, что старый service worker не будет отдавать телефону старую сборку.
+ * Убираем любые наши регистрации и чистим кэши — страница всегда грузится из сети.
+ */
 export function PwaRegister() {
   useEffect(() => {
-    if (process.env.NODE_ENV !== 'production') return;
     if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
-    const register = () => {
-      const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
-      navigator.serviceWorker.register(`${base}/sw.js`, { scope: `${base}/` }).catch(() => {
-        // Офлайн-режим не критичен для работы приложения.
-      });
-    };
-    if (document.readyState === 'complete') register();
-    else window.addEventListener('load', register, { once: true });
+
+    void (async () => {
+      try {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        for (const registration of registrations) {
+          const url = `${registration.scope}${registration.active?.scriptURL ?? ''}`;
+          if (url.includes('dnevnik') || url.includes(location.origin)) {
+            await registration.unregister();
+          }
+        }
+      } catch {
+        // Нет регистраций — хорошо.
+      }
+
+      try {
+        if (typeof caches !== 'undefined') {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((key) => caches.delete(key)));
+        }
+      } catch {
+        // Кэшей нет — хорошо.
+      }
+    })();
   }, []);
 
   return null;
