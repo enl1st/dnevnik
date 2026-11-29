@@ -18,7 +18,16 @@ self.addEventListener('activate', (event) => {
       try {
         await self.registration.unregister();
       } catch {
-        // Регистрация мога исчезнуть — это не ошибка.
+        // Регистрация могла исчезнуть — это не ошибка.
+      }
+
+      // Перезагружаем открытые вкладки: после удаления SW они уйдут в сеть
+      // и покажут свежую сборку без ручного обновления страницы.
+      try {
+        const clients = await self.clients.matchAll({ type: 'window' });
+        for (const client of clients) await client.reload();
+      } catch {
+        // Перезагрузка не критична — пользователь сможет обновить страницу сам.
       }
     })(),
   );
