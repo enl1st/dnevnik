@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Eye, HelpCircle, ShieldAlert, X } from 'lucide-react';
+import { Eye, HelpCircle, Lightbulb, ShieldAlert, X } from 'lucide-react';
 import type { Insight } from '@/lib/insights';
 import { Button } from './ui/button';
 import { Card } from './ui/card';
@@ -9,6 +9,7 @@ import { Card } from './ui/card';
 const META = {
   observation: { label: 'Наблюдение', icon: Eye, tone: 'text-muted-foreground' },
   question: { label: 'Вопрос', icon: HelpCircle, tone: 'text-chart-2' },
+  recommendation: { label: 'Можно попробовать', icon: Lightbulb, tone: 'text-primary' },
   navigate: { label: 'Стоит обратить внимание', icon: ShieldAlert, tone: 'text-amber-300' },
 } as const;
 

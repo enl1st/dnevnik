@@ -153,7 +153,7 @@ export default function TodayPage() {
           insights={view.insights}
           onDismiss={(id) => {
             const insight = view.insights.find((item) => item.id === id);
-            const days = insight?.kind === 'navigate' ? 3 : 14;
+            const days = insight?.kind === 'navigate' ? 3 : insight?.kind === 'recommendation' ? 7 : 14;
             dismissInsight(id, addDays(today, days));
           }}
         />

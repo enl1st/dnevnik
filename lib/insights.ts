@@ -3,7 +3,7 @@ import { addDays, computeMetrics, dayKeyFromTs, diffDays } from './metrics';
 import { num, pct, pluralRu, times } from './format';
 import { TRIGGER_ACCUSATIVE } from './copy';
 
-export type InsightKind = 'observation' | 'question' | 'navigate';
+export type InsightKind = 'observation' | 'question' | 'navigate' | 'recommendation';
 
 export interface InsightAction {
   label: string;
@@ -129,6 +129,77 @@ function question(input: InsightInput): Insight | null {
   return null;
 }
 
+function recommendation(input: InsightInput): Insight | null {
+  const from = addDays(input.today, -27);
+  const recent = input.entries.filter((e) => e.localDate >= from && e.localDate <= input.today);
+  if (recent.length < 14) return null;
+
+  const counts = new Map<Trigger, number>();
+  for (const entry of recent) {
+    for (const trigger of entry.triggers) counts.set(trigger, (counts.get(trigger) ?? 0) + 1);
+  }
+
+  let topTrigger: Trigger | null = null;
+  let topShare = 0;
+  for (const [trigger, count] of counts) {
+    const share = count / recent.length;
+    if (share >= 0.6 && share > topShare) {
+      topTrigger = trigger;
+      topShare = share;
+    }
+  }
+
+  if (topTrigger === 'anxiety' || topTrigger === 'loneliness' || topTrigger === 'boredom') {
+    return {
+      id: `rec:trigger:${topTrigger}`,
+      kind: 'recommendation',
+      title: 'Маленький эксперимент',
+      body: `Ты часто отмечаешь ${TRIGGER_ACCUSATIVE[topTrigger]} (${pct(topShare)} записей за 4 недели). Если хочешь, попробуй на неделю: когда замечаешь этот момент, сделать паузу на пару минут и отметить, что происходит до. Это не правило, а способ лучше понять контекст.`,
+      action: { label: 'Открыть запись', href: '/log/' },
+    };
+  }
+
+  const stressValues = recent.map((e) => e.stress).filter((v): v is 1 | 2 | 3 | 4 | 5 => v != null);
+  if (stressValues.length >= 10) {
+    const highShare = stressValues.filter((v) => v >= 4).length / stressValues.length;
+    if (highShare >= 0.6) {
+      return {
+        id: 'rec:stress',
+        kind: 'recommendation',
+        title: 'Отмечать стресс заранее',
+        body: `В ${pct(highShare)} записей, где отмечен стресс, он высокий (4–5 из 5). Если хочешь, попробуй отмечать уровень стресса ещё до записи — так проще увидеть связь, если она есть.`,
+        action: { label: 'Открыть запись', href: '/log/' },
+      };
+    }
+  }
+
+  const sleepValues = recent.map((e) => e.sleepHours).filter((v): v is number => v != null);
+  if (sleepValues.length >= 10) {
+    const shortShare = sleepValues.filter((v) => v < 6).length / sleepValues.length;
+    if (shortShare >= 0.5) {
+      return {
+        id: 'rec:sleep',
+        kind: 'recommendation',
+        title: 'Посмотреть на сон',
+        body: `В ${pct(shortShare)} записей со сном отмечено меньше 6 часов. Если хочешь, можно просто продолжать отмечать сон — иногда это помогает заметить ритм, без выводов заранее.`,
+      };
+    }
+  }
+
+  const regretShare = recent.filter((e) => e.regret).length / recent.length;
+  if (regretShare >= 0.25 && recent.length >= 14) {
+    return {
+      id: 'rec:regret-note',
+      kind: 'recommendation',
+      title: 'Что было до',
+      body: `В ${pct(regretShare)} записей за 4 недели есть сожаление после. Если хочешь, попробуй коротко отмечать в заметке, что было до — так паттерн будет виднее.`,
+      action: { label: 'Открыть историю', href: '/history/' },
+    };
+  }
+
+  return null;
+}
+
 function navigate(input: InsightInput): Insight | null {
   const recentCheckins = input.checkins
     .filter((c) => !c.skipped && c.weekStart >= addDays(input.today, -21) && c.weekStart <= input.today)
@@ -156,7 +227,7 @@ function navigate(input: InsightInput): Insight | null {
 }
 
 /**
- * Три типа сообщений, в порядке важности. Никаких оценок частоты.
+ * Сообщения в порядке важности. Никаких оценок частоты и медицинских советов.
  */
 export function generateInsights(input: InsightInput): Insight[] {
   const windowDays = input.windowDays ?? 30;
@@ -165,6 +236,8 @@ export function generateInsights(input: InsightInput): Insight[] {
   if (nav) result.push(nav);
   const q = question(input);
   if (q) result.push(q);
+  const rec = recommendation(input);
+  if (rec) result.push(rec);
   const obs = observation(input, windowDays);
   if (obs) result.push(obs);
   return result;

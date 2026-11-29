@@ -45,6 +45,24 @@ describe('инсайты', () => {
     expect(insights.some((i) => i.kind === 'question')).toBe(false);
   });
 
+  it('рекомендация появляется при частом триггере тревоги', () => {
+    const entries = dailySeries(TODAY, 20, { triggers: ['anxiety'] });
+    const insights = generateInsights({ ...base, entries, checkins: [] });
+    const rec = insights.find((i) => i.kind === 'recommendation');
+    expect(rec).toBeTruthy();
+    expect(rec?.id).toBe('rec:trigger:anxiety');
+    expect(rec?.body).toMatch(/можно попробовать|Если хочешь/);
+    expect(rec?.body).not.toMatch(/должен|нужно обязательно/iu);
+  });
+
+  it('рекомендация по стрессу появляется при высоком стрессе', () => {
+    const entries = dailySeries(TODAY, 16, { stress: 5 });
+    const insights = generateInsights({ ...base, entries, checkins: [] });
+    const rec = insights.find((i) => i.id === 'rec:stress');
+    expect(rec).toBeTruthy();
+    expect(rec?.kind).toBe('recommendation');
+  });
+
   it('навигация к помощи: два слабых чек-ина подряд', () => {
     const checkins: Checkin[] = [
       checkin(weekStartOf(TODAY), { control: 2 }),
