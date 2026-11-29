@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 6%;
+    --foreground: 220 14% 93%;
+    --card: 220 18% 9%;
+    --card-foreground: 220 14% 93%;
+    --popover: 220 18% 9%;
+    --popover-foreground: 220 14% 93%;
+    --primary: 168 52% 47%;
+    --primary-foreground: 172 60% 8%;
+    --secondary: 220 14% 15%;
+    --secondary-foreground: 220 14% 93%;
+    --muted: 220 14% 14%;
+    --muted-foreground: 220 10% 66%;
+    --accent: 220 14% 17%;
+    --accent-foreground: 220 14% 93%;
+    --destructive: 0 60% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 14% 18%;
+    --input: 220 14% 22%;
+    --ring: 168 52% 47%;
+    --radius: 0.9rem;
+    --chart-1: 168 52% 52%;
+    --chart-2: 205 60% 58%;
+    --chart-3: 42 70% 60%;
+    --chart-4: 280 40% 62%;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
