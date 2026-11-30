@@ -12,10 +12,15 @@ const config: Config = {
     extend: {
       colors: {
         border: 'hsl(var(--border))',
+        'border-strong': 'hsl(var(--border-strong))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
+        'text-2': 'hsl(var(--text-2))',
+        'text-3': 'hsl(var(--text-3))',
+        success: 'hsl(var(--success))',
+        warning: 'hsl(var(--warning))',
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',

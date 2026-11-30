@@ -3,68 +3,91 @@
 @tailwind utilities;
 
 /* ============================================================
-   ДНЕВНИК — редизайн 4. Редакционная «тетрадь».
-   Серфовые заголовки, волосяные линии, воздух, ни одного неона.
+   ДНЕВНИК — единая дизайн-система.
+   Токены: фон, две поверхности, три уровня текста, один акцент,
+   семантика. Без градиентов, неона и декоративных теней.
    ============================================================ */
 
 @layer base {
   :root {
-    --background: 38 34% 95%;
-    --foreground: 26 18% 13%;
-    --card: 40 30% 98%;
-    --card-foreground: 26 18% 13%;
-    --popover: 40 30% 98%;
-    --popover-foreground: 26 18% 13%;
-    --primary: 28 68% 34%;
-    --primary-foreground: 40 34% 97%;
-    --secondary: 36 20% 89%;
-    --secondary-foreground: 26 18% 16%;
-    --muted: 36 18% 87%;
-    --muted-foreground: 26 10% 40%;
-    --accent: 34 30% 84%;
-    --accent-foreground: 26 18% 14%;
-    --destructive: 4 58% 46%;
+    /* Поверхности */
+    --background: 38 32% 95%;
+    --surface-1: 40 28% 98%;
+    --surface-2: 36 22% 91%;
+    --card: var(--surface-1);
+    --popover: var(--surface-1);
+    --foreground: 26 18% 13%;       /* текст 1 */
+    --text-2: 26 10% 36%;           /* текст 2 */
+    --text-3: 26 9% 52%;            /* текст 3 */
+    --card-foreground: var(--foreground);
+    --popover-foreground: var(--foreground);
+    --border: 32 13% 84%;
+    --border-strong: 32 12% 74%;
+    --input: var(--border-strong);
+
+    /* Один осмысленный акцент */
+    --primary: 26 64% 36%;
+    --primary-foreground: 40 32% 98%;
+    --ring: var(--primary);
+
+    /* Семантика */
+    --success: 152 38% 34%;
+    --warning: 32 68% 38%;
+    --danger: 3 58% 46%;
+    --destructive: var(--danger);
     --destructive-foreground: 0 0% 100%;
-    --border: 32 14% 83%;
-    --input: 32 12% 80%;
-    --ring: 28 68% 34%;
+    --secondary: var(--surface-2);
+    --secondary-foreground: var(--foreground);
+    --accent: var(--surface-2);
+    --accent-foreground: var(--foreground);
+
     --radius: 0.5rem;
-    --chart-1: 28 68% 38%;
-    --chart-2: 200 44% 40%;
-    --chart-3: 12 48% 48%;
-    --chart-4: 268 24% 48%;
+    --chart-1: 26 64% 38%;
+    --chart-2: 198 42% 40%;
+    --chart-3: 152 34% 38%;
+    --chart-4: 268 22% 48%;
     --font-display: Georgia, 'Times New Roman', 'PT Serif', serif;
     color-scheme: light;
   }
 
   .dark {
     --background: 26 12% 8%;
-    --foreground: 38 16% 90%;
-    --card: 26 11% 11%;
-    --card-foreground: 38 16% 90%;
-    --popover: 26 11% 12%;
-    --popover-foreground: 38 16% 90%;
-    --primary: 32 74% 62%;
-    --primary-foreground: 26 16% 8%;
-    --secondary: 26 9% 16%;
-    --secondary-foreground: 38 14% 88%;
-    --muted: 26 9% 15%;
-    --muted-foreground: 36 9% 62%;
-    --accent: 26 10% 19%;
-    --accent-foreground: 38 14% 88%;
-    --destructive: 4 56% 58%;
-    --destructive-foreground: 0 0% 100%;
+    --surface-1: 26 10% 11%;
+    --surface-2: 26 9% 16%;
+    --card: var(--surface-1);
+    --popover: var(--surface-1);
+    --foreground: 38 15% 91%;
+    --text-2: 38 9% 70%;
+    --text-3: 38 8% 56%;
+    --card-foreground: var(--foreground);
+    --popover-foreground: var(--foreground);
     --border: 28 8% 22%;
-    --input: 28 9% 25%;
-    --ring: 32 74% 62%;
-    --chart-1: 32 74% 62%;
+    --border-strong: 28 8% 30%;
+    --input: var(--border-strong);
+
+    --primary: 32 72% 62%;
+    --primary-foreground: 26 16% 9%;
+    --ring: var(--primary);
+
+    --success: 152 32% 58%;
+    --warning: 34 72% 62%;
+    --danger: 4 56% 60%;
+    --destructive: var(--danger);
+    --destructive-foreground: 26 12% 8%;
+    --secondary: var(--surface-2);
+    --secondary-foreground: var(--foreground);
+    --accent: var(--surface-2);
+    --accent-foreground: var(--foreground);
+
+    --chart-1: 32 72% 62%;
     --chart-2: 198 38% 58%;
-    --chart-3: 12 44% 58%;
-    --chart-4: 268 20% 62%;
+    --chart-3: 152 30% 58%;
+    --chart-4: 268 18% 64%;
     color-scheme: dark;
   }
 
   * { @apply border-border; }
+
   html, body { height: 100%; }
   html { scroll-behavior: smooth; }
 
@@ -73,40 +96,78 @@
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
     font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-    transition: background-color 200ms ease, color 200ms ease;
+    font-size: 15px;
+    line-height: 1.6;
+    transition: background-color 180ms ease, color 180ms ease;
   }
+
+  h1, h2, h3 { line-height: 1.25; letter-spacing: -0.02em; }
 
   :focus-visible {
     @apply outline-none ring-2 ring-ring/70 ring-offset-2 ring-offset-background;
   }
-  ::selection { background: hsl(var(--primary) / 0.22); }
+
+  ::selection { background: hsl(var(--primary) / 0.2); }
+
+  button, [role='button'], a { -webkit-tap-highlight-color: transparent; }
+  button, select, input, textarea { font: inherit; }
 }
 
 @layer components {
-  /* Заголовок с характером — серф, крупный кегль, плотный интерлиньяж. */
+  /* Типографическая шкала */
   .display {
     font-family: var(--font-display);
     letter-spacing: -0.035em;
-    line-height: 1.05;
+    line-height: 1.08;
+    font-weight: 600;
   }
-
-  /* Маленькая «шапка» раздела: капитель + трекинг. */
   .eyebrow {
     @apply text-[10px] font-semibold uppercase;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
+    color: hsl(var(--text-3));
   }
+  .page-title { @apply display text-3xl sm:text-4xl; }
+  .section-title { @apply display text-xl; }
+  .body-text { @apply text-sm leading-relaxed; max-width: 68ch; }
+  .meta { @apply text-xs leading-relaxed; }
+  .num { font-variant-numeric: tabular-nums; }
 
-  .hairline {
-    @apply border-b border-border;
+  /* Поверхности */
+  .panel {
+    @apply rounded-md border bg-[hsl(var(--surface-1))] p-5;
+    border-color: hsl(var(--border));
   }
+  .panel-quiet {
+    @apply rounded-md border bg-[hsl(var(--surface-2))] p-4;
+    border-color: hsl(var(--border));
+  }
+  .rule { @apply border-t; border-color: hsl(var(--border)); }
 
-  .paper {
-    @apply bg-card;
-    border: 1px solid hsl(var(--border));
+  /* Поля ввода */
+  .field {
+    @apply w-full rounded-md border bg-background/70 px-3 py-2.5 text-sm;
+    border-color: hsl(var(--input));
+    transition: border-color 160ms ease, box-shadow 160ms ease;
   }
+  .field::placeholder { color: hsl(var(--text-3)); }
+  .field:hover { border-color: hsl(var(--border-strong)); }
+  .field:focus {
+    outline: none;
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.12);
+  }
+  .field:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Ссылки и интерактив */
+  .link {
+    @apply text-sm underline decoration-[hsl(var(--border-strong))] underline-offset-4;
+    transition: color 160ms ease, text-decoration-color 160ms ease;
+  }
+  .link:hover { color: hsl(var(--primary)); text-decoration-color: hsl(var(--primary)); }
 
   .tap { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-  .section-stack { @apply flex flex-col gap-6; }
+  .stack { @apply flex flex-col gap-6; }
+  .readable { max-width: 68ch; }
 }
 
 @layer utilities {

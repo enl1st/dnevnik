@@ -19,7 +19,7 @@ function ErrorScreen({ message }: { message: string }) {
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-4 p-6 text-center">
       <h1 className="text-lg font-semibold">Не удалось открыть хранилище</h1>
-      <p className="max-w-sm text-sm text-muted-foreground">{message}</p>
+      <p className="max-w-sm body-text">{message}</p>
       <Button onClick={() => void boot()}>Попробовать снова</Button>
     </div>
   );

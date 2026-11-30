@@ -83,37 +83,37 @@ export function OnboardingFlow() {
 
         <div className="flex-1">
           {step === 0 ? (
-            <div className="flex flex-col gap-5">
+            <div className="stack">
               <div>
-                <h1 className="text-2xl font-semibold">Приватный дневник</h1>
-                <p className="mt-2 text-sm text-muted-foreground">
+                <h1 className="display text-3xl">Приватный дневник</h1>
+                <p className="mt-2 body-text">
                   Инструмент для одного взрослого человека. Не лендинг, не соцсеть, не медицинское
                   изделие.
                 </p>
               </div>
 
               <Card className="divide-y divide-border">
-                <div className="flex gap-3 p-4">
+                <div className="flex gap-3 p-5">
                   <Lock className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                   <div>
                     <p className="text-sm font-medium">Только на этом устройстве</p>
-                    <p className="text-sm text-muted-foreground">{PRIVACY_LOCAL}</p>
+                    <p className="body-text">{PRIVACY_LOCAL}</p>
                   </div>
                 </div>
-                <div className="flex gap-3 p-4">
+                <div className="flex gap-3 p-5">
                   <WifiOff className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                   <div>
                     <p className="text-sm font-medium">Ноль сети</p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="body-text">
                       Нет сервера, аналитики и сторонних SDK. Работает офлайн.
                     </p>
                   </div>
                 </div>
-                <div className="flex gap-3 p-4">
+                <div className="flex gap-3 p-5">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                   <div>
                     <p className="text-sm font-medium">Без оценок</p>
-                    <p className="text-sm text-muted-foreground">{DISCLAIMER_MEDICAL}</p>
+                    <p className="body-text">{DISCLAIMER_MEDICAL}</p>
                   </div>
                 </div>
               </Card>
@@ -134,10 +134,10 @@ export function OnboardingFlow() {
           ) : null}
 
           {step === 1 ? (
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-6">
               <div>
-                <h2 className="text-xl font-semibold">Зачем ты здесь</h2>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <h2 className="section-title">Зачем ты здесь</h2>
+                <p className="mt-1 body-text">
                   Это влияет только на подсказки, а не на то, что считается хорошим.
                 </p>
               </div>
@@ -159,7 +159,7 @@ export function OnboardingFlow() {
                     >
                       <span>
                         <span className="block text-sm font-medium">{GOAL_LABELS[key].title}</span>
-                        <span className="block text-sm text-muted-foreground">
+                        <span className="block body-text">
                           {GOAL_LABELS[key].hint}
                         </span>
                       </span>
@@ -183,7 +183,7 @@ export function OnboardingFlow() {
                       className="w-24 text-right"
                     />
                   </div>
-                  <label className="flex cursor-pointer items-start gap-2 text-sm text-muted-foreground">
+                  <label className="flex cursor-pointer items-start gap-2 body-text">
                     <input
                       type="checkbox"
                       checked={ack}
@@ -198,10 +198,10 @@ export function OnboardingFlow() {
           ) : null}
 
           {step === 2 ? (
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-6">
               <div>
-                <h2 className="text-xl font-semibold">Что беспокоит</h2>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <h2 className="section-title">Что беспокоит</h2>
+                <p className="mt-1 body-text">
                   Необязательно. Помогает показывать нужные вопросы вместо общих графиков.
                 </p>
               </div>
@@ -220,10 +220,10 @@ export function OnboardingFlow() {
           ) : null}
 
           {step === 3 ? (
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-6">
               <div>
-                <h2 className="text-xl font-semibold">PIN для входа</h2>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <h2 className="section-title">PIN для входа</h2>
+                <p className="mt-1 body-text">
                   PIN — это ключ шифрования. Его нельзя восстановить: если забудешь, данные
                   останутся недоступны.
                 </p>
@@ -258,7 +258,7 @@ export function OnboardingFlow() {
                     id="autolock"
                     value={autolock}
                     onChange={(event) => setAutolock(Number(event.target.value))}
-                    className="h-10 rounded-md border border-input bg-background px-3 text-sm"
+                    className="field h-11"
                   >
                     <option value={1}>через 1 минуту</option>
                     <option value={5}>через 5 минут</option>
@@ -269,7 +269,7 @@ export function OnboardingFlow() {
                 </div>
               </div>
 
-              <p className="text-xs text-muted-foreground">
+              <p className="meta text-text-3">
                 Честно о защите: PIN из 4–6 цифр перебирается офлайн за часы. Это защита от
                 любопытного, а не от криминалистики. Парольная фраза надёжнее.
               </p>

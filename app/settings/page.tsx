@@ -88,16 +88,16 @@ export default function SettingsPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Настройки</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{PRIVACY_LOCAL}</p>
+        <h1 className="page-title">Настройки</h1>
+        <p className="mt-1 body-text">{PRIVACY_LOCAL}</p>
       </div>
 
       <Section title="Цель">
-        <Card className="flex flex-col gap-3 p-4">
+        <Card className="flex flex-col gap-3 p-5">
           <select
             value={goal}
             onChange={(event) => onGoalChange(event.target.value as Goal)}
-            className="h-10 rounded-md border border-input bg-background px-3 text-sm"
+            className="field h-11"
             aria-label="Цель"
           >
             {(Object.keys(GOAL_LABELS) as Goal[]).map((key) => (
@@ -123,21 +123,21 @@ export default function SettingsPage() {
                   className="w-24 text-right"
                 />
               </div>
-              <p className="text-xs text-muted-foreground">{GOAL_DISCLAIMER}</p>
+              <p className="meta text-text-3">{GOAL_DISCLAIMER}</p>
             </>
           ) : null}
         </Card>
       </Section>
 
       <Section title="Безопасность">
-        <Card className="flex flex-col gap-4 p-4">
+        <Card className="flex flex-col gap-4 p-5">
           <div className="flex items-center justify-between gap-3">
             <Label htmlFor="autolock">Автоблокировка</Label>
             <select
               id="autolock"
               value={vault.settings.autolockMin}
               onChange={(event) => updateSettings({ autolockMin: Number(event.target.value) })}
-              className="h-9 rounded-md border border-input bg-background px-2 text-sm"
+              className="field h-11 w-24"
             >
               <option value={1}>1 мин</option>
               <option value={5}>5 мин</option>
@@ -150,10 +150,10 @@ export default function SettingsPage() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="flex items-center gap-1.5 text-sm">
-                <Fingerprint className="h-4 w-4 text-muted-foreground" aria-hidden />
+                <Fingerprint className="h-4 w-4 text-text-2" aria-hidden />
                 Быстрый вход на этом устройстве
               </p>
-              <p className="mt-0.5 text-xs text-muted-foreground">
+              <p className="mt-0.5 meta text-text-3">
                 Ключ хранится в IndexedDB этого браузера. Биометрия работает как замок на двери, а
                 не как сейф: любой код на этом домене получил бы доступ.
               </p>
@@ -178,7 +178,7 @@ export default function SettingsPage() {
               }}
             />
           </div>
-          {deviceMsg ? <p className="text-xs text-muted-foreground">{deviceMsg}</p> : null}
+          {deviceMsg ? <p className="meta text-text-3">{deviceMsg}</p> : null}
 
           <div className="flex flex-wrap gap-2">
             <Button variant="secondary" size="sm" onClick={() => setPinOpen(true)}>
@@ -193,8 +193,8 @@ export default function SettingsPage() {
       </Section>
 
       <Section title="Данные">
-        <Card className="flex flex-col gap-3 p-4">
-          <p className="text-xs text-muted-foreground">
+        <Card className="flex flex-col gap-3 p-5">
+          <p className="meta text-text-3">
             Экспорт — незашифрованная копия. Она уйдёт в файл на этом устройстве, дальше — твоя
             ответственность.
           </p>
@@ -228,7 +228,7 @@ export default function SettingsPage() {
       </Section>
 
       <Section title="О приложении">
-        <Card className="flex flex-col gap-2 p-4 text-sm text-muted-foreground">
+        <Card className="flex flex-col gap-2 p-5 body-text">
           <p className="flex items-center gap-2 text-foreground">
             <ShieldCheck className="h-4 w-4 text-primary" aria-hidden />
             Версия 1.0.0 · офлайн · без сети
@@ -236,7 +236,7 @@ export default function SettingsPage() {
           <p>{DISCLAIMER_MEDICAL}</p>
           <p>{DISCLAIMER_GDPR}</p>
           <p>
-            <Link href="/science/" className="underline underline-offset-4">
+            <Link href="/science/" className="link">
               Откуда цифры
             </Link>
           </p>

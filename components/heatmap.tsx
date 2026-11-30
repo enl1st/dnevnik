@@ -56,7 +56,7 @@ export function Heatmap({ entries, today, days = 90 }: { entries: Entry[]; today
           ),
         )}
       </div>
-      <div className="flex items-center justify-between text-xs text-muted-foreground">
+      <div className="flex items-center justify-between meta text-text-3">
         <span>
           {total} записей за {days} дней
         </span>

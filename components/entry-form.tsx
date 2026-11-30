@@ -54,14 +54,14 @@ function Scale({
               'h-10 flex-1 rounded-md border text-sm tabular transition-colors',
               value === n
                 ? 'border-primary bg-primary/15 text-primary'
-                : 'border-border bg-secondary/30 text-muted-foreground hover:text-foreground',
+                : 'border-border bg-secondary/30 text-text-2 hover:text-foreground',
             )}
           >
             {n}
           </button>
         ))}
       </div>
-      <p className="text-xs text-muted-foreground">{value ? labels[value] : 'не указано'}</p>
+      <p className="meta text-text-3">{value ? labels[value] : 'не указано'}</p>
     </div>
   );
 }
@@ -71,7 +71,7 @@ function Row({ label, hint, children }: { label: string; hint?: string; children
     <div className="flex items-center justify-between gap-4">
       <div>
         <p className="text-sm">{label}</p>
-        {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
+        {hint ? <p className="meta text-text-3">{hint}</p> : null}
       </div>
       {children}
     </div>
@@ -142,7 +142,7 @@ export function EntryForm({ initial, submitLabel = 'Сохранить', onSubmi
   };
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="stack">
       {yesterday ? (
         <Button type="button" variant="secondary" onClick={repeatYesterday} className="self-start">
           <RotateCcw className="h-4 w-4" aria-hidden />

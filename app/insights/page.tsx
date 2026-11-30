@@ -49,22 +49,23 @@ export default function InsightsPage() {
   if (!vault || !data) return null;
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="stack">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Анализ</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <h1 className="page-title">Анализ</h1>
+        <p className="mt-1 body-text">
           Связи внутри твоих данных за последние 90 дней. Это не выводы о причинах.
         </p>
       </div>
 
-      <Card className="border-amber-500/30 bg-amber-500/5 p-4">
-        <p className="text-sm text-amber-100/90">{CORRELATION_CAVEAT}</p>
+      <Card className="border-warning/30 bg-warning/5 p-5">
+        <p className="eyebrow !text-warning">Важно</p>
+        <p className="body-text mt-2">{CORRELATION_CAVEAT}</p>
       </Card>
 
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium">Частота и контекст</h2>
         {data.correlations.map((correlation) => (
-          <Card key={correlation.key} className="p-4">
+          <Card key={correlation.key} className="p-5">
             <div className="flex items-center justify-between gap-3">
               <p className="text-sm">Частота ↔ {correlation.label}</p>
               {correlation.enough ? (
@@ -84,13 +85,13 @@ export default function InsightsPage() {
                     style={{ width: `${Math.min(100, Math.abs(correlation.rho ?? 0) * 100)}%` }}
                   />
                 </div>
-                <p className="mt-2 text-xs text-muted-foreground">
+                <p className="mt-2 meta text-text-3">
                   n = {correlation.n} дней · p ≈ {formatP(correlation.pAdj)} (с поправкой) ·{' '}
                   {DIRECTION_TEXT[correlation.direction]}
                 </p>
               </>
             ) : (
-              <p className="mt-2 text-xs text-muted-foreground">
+              <p className="mt-2 meta text-text-3">
                 Нужно минимум {MIN_CORR_N} дней с заполненным полем. Сейчас: {correlation.n}.
               </p>
             )}
@@ -100,19 +101,19 @@ export default function InsightsPage() {
 
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium">Триггеры за 90 дней</h2>
-        <Card className="p-4">
+        <Card className="p-5">
           {data.recentCount === 0 ? (
-            <p className="text-sm text-muted-foreground">Пока нет записей за этот период.</p>
+            <p className="body-text">Пока нет записей за этот период.</p>
           ) : (
             <div className="flex flex-col gap-3">
               {data.triggers.length === 0 ? (
-                <p className="text-sm text-muted-foreground">Триггеры не отмечены.</p>
+                <p className="body-text">Триггеры не отмечены.</p>
               ) : (
                 data.triggers.map((item) => (
                   <div key={item.trigger} className="flex flex-col gap-1">
                     <div className="flex items-baseline justify-between text-sm">
                       <span>{TRIGGER_LABELS[item.trigger]}</span>
-                      <span className="tabular text-muted-foreground">
+                      <span className="tabular text-text-2">
                         {pct(item.share)} · {item.count}
                       </span>
                     </div>
@@ -125,7 +126,7 @@ export default function InsightsPage() {
                   </div>
                 ))
               )}
-              <p className="text-xs text-muted-foreground">
+              <p className="meta text-text-3">
                 Доля считается от всех записей периода, а не только от записей с триггерами.
               </p>
             </div>
@@ -133,16 +134,16 @@ export default function InsightsPage() {
         </Card>
       </section>
 
-      <Card className="p-4">
+      <Card className="p-5">
         <h2 className="text-sm font-medium">Как это считается</h2>
-        <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-muted-foreground">
+        <ul className="mt-2 list-disc space-y-1 pl-4 body-text">
           <li>Данные группируются по дням: число записей против среднего значения поля.</li>
           <li>Используется ранговая корреляция Спирмена — устойчива к выбросам и порядковым шкалам.</li>
           <li>p-значение — перестановочный тест, затем поправка на четыре сравнения.</li>
           <li>Результат помечается как предварительный: данные твои, выборка маленькая.</li>
         </ul>
-        <p className="mt-3 text-xs text-muted-foreground">
-          <Link href="/science/" className="underline underline-offset-4">
+        <p className="mt-3 meta text-text-3">
+          <Link href="/science/" className="link">
             Откуда цифры
           </Link>
         </p>

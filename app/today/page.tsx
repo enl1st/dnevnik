@@ -58,14 +58,14 @@ export default function TodayPage() {
   const target = vault.profile.targetPerWeek;
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="stack">
       <div data-hero className="flex flex-col gap-5 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="eyebrow text-muted-foreground">
+          <p className="eyebrow">
             {WEEKDAYS_SHORT[weekdayIndex(today)]} · личный дневник
           </p>
           <h1 className="display mt-3 text-4xl font-semibold sm:text-5xl">{formatDayLong(today)}</h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          <p className="body-text mt-3">
             Только на этом устройстве. Без оценок и внешних сравнений.
           </p>
         </div>
@@ -81,7 +81,7 @@ export default function TodayPage() {
         <Card data-aos="fade-up" className="animate__animated animate__fadeIn p-6">
           <p className="eyebrow text-primary">Первый шаг</p>
           <h2 className="display mt-3 text-2xl font-semibold">Начни с одной записи</h2>
-          <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted-foreground">
+          <p className="body-text mt-3">
             Занимает меньше 15 секунд: время уже стоит текущее, остальное — по желанию. Через две
             недели появятся первые наблюдения.
           </p>
@@ -95,27 +95,27 @@ export default function TodayPage() {
       ) : null}
 
       {(goal === 'decrease' || goal === 'increase') && target ? (
-        <Card data-aos="fade-up" className="p-4">
+        <Card data-aos="fade-up" className="p-5">
           <div className="flex items-baseline justify-between gap-3">
-            <p className="text-sm text-muted-foreground">Твоя цель</p>
-            <p className="text-sm tabular">
+            <p className="body-text">Твоя цель</p>
+            <p className="num text-sm">
               {goal === 'decrease' ? 'не чаще' : 'не реже'} {num(target)} в неделю
             </p>
           </div>
           <div className="mt-2 flex items-baseline justify-between gap-3">
-            <p className="text-sm text-muted-foreground">Сейчас</p>
-            <p className="text-sm tabular">
+            <p className="body-text">Сейчас</p>
+            <p className="num text-sm">
               {view.metrics.perWeek === null ? '—' : num(view.metrics.perWeek)}
             </p>
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">{GOAL_DISCLAIMER}</p>
+          <p className="meta mt-2 text-text-3">{GOAL_DISCLAIMER}</p>
         </Card>
       ) : null}
 
-      <Card data-aos="fade-up" className="p-4">
+      <Card data-aos="fade-up" className="p-5">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="display text-lg font-semibold">Последние 90 дней</h2>
-          <Link href="/history/" className="text-xs text-muted-foreground hover:text-foreground">
+          <Link href="/history/" className="link text-xs">
             Вся история
           </Link>
         </div>
@@ -124,7 +124,7 @@ export default function TodayPage() {
 
       <MetricCards metrics={view.metrics} />
 
-      <Card data-aos="fade-up" className="p-4">
+      <Card data-aos="fade-up" className="p-5">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 className="display text-lg font-semibold">Частота</h2>
           <Tabs value={String(windowDays)} onValueChange={(value) => setWindowDays(Number(value))}>
@@ -139,11 +139,11 @@ export default function TodayPage() {
           </Tabs>
         </div>
         <FrequencyChart data={view.series} baseline={view.metrics.baselinePerWeek} />
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="meta mt-1 text-text-3">
           Линия — среднее за скользящие 7 дней. Пунктир — твой обычный уровень за 28 дней.
         </p>
         {view.metrics.z !== null ? (
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="meta mt-1 text-text-3">
             Отклонение от базы: z = {signed(view.metrics.z)}. Это описание разброса, а не оценка.
           </p>
         ) : null}
@@ -152,7 +152,7 @@ export default function TodayPage() {
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <h2 className="display text-lg font-semibold">Что видно</h2>
-          <Link href="/insights/" className="text-xs text-muted-foreground hover:text-foreground">
+          <Link href="/insights/" className="link text-xs">
             Анализ
           </Link>
         </div>
@@ -166,8 +166,8 @@ export default function TodayPage() {
         />
       </section>
 
-      <p className="px-1 text-xs text-muted-foreground">
-        <Link href="/science/" className="underline underline-offset-4">
+      <p className="meta px-1 text-text-3">
+        <Link href="/science/" className="link">
           Откуда цифры
         </Link>{' '}
         — источники и уровень доказательности.

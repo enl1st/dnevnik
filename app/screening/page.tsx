@@ -58,31 +58,31 @@ export default function ScreeningPage() {
   };
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="stack">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Короткий опросник</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <h1 className="page-title">Короткий опросник</h1>
+        <p className="mt-1 body-text">
           Шесть вопросов в духе критериев компульсивного поведения. Результат — не диагноз.
         </p>
       </div>
 
       {!taking && last ? (
         <div className="flex flex-col gap-3">
-          <Card className="p-4">
+          <Card className="p-5">
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-sm font-medium">Результат</h2>
               <Badge tone={BAND_TONE[last.band]}>{last.score} из 24</Badge>
             </div>
             <p className="mt-2 text-base font-medium">{SCREENING_BANDS[last.band].title}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{SCREENING_BANDS[last.band].body}</p>
-            <p className="mt-3 text-xs text-muted-foreground">
+            <p className="mt-1 body-text">{SCREENING_BANDS[last.band].body}</p>
+            <p className="mt-3 meta text-text-3">
               {NOT_DIAGNOSIS} Пройден {formatDayLong(dayKeyFromTs(last.takenAt))}.
             </p>
           </Card>
 
-          <Card className="p-4">
+          <Card className="p-5">
             <h2 className="text-sm font-medium">Куда обратиться</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{SPECIALIST_HINT}</p>
+            <p className="mt-1 body-text">{SPECIALIST_HINT}</p>
           </Card>
 
           <Button variant="secondary" onClick={() => setTaking(true)}>
@@ -90,9 +90,9 @@ export default function ScreeningPage() {
           </Button>
         </div>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-6">
           {SCREENING_QUESTIONS.map((question, index) => (
-            <Card key={question} className="p-4">
+            <Card key={question} className="p-5">
               <p className="text-sm">
                 {index + 1}. {question}
               </p>
@@ -113,7 +113,7 @@ export default function ScreeningPage() {
                       'h-9 rounded-full border px-3 text-xs transition-colors',
                       answers[index] === value
                         ? 'border-primary bg-primary/15 text-primary'
-                        : 'border-border bg-secondary/30 text-muted-foreground hover:text-foreground',
+                        : 'border-border bg-secondary/30 text-text-2 hover:text-foreground',
                     )}
                   >
                     {label}
@@ -134,12 +134,12 @@ export default function ScreeningPage() {
             ) : null}
           </div>
 
-          <p className="text-xs text-muted-foreground">{NOT_DIAGNOSIS}</p>
+          <p className="meta text-text-3">{NOT_DIAGNOSIS}</p>
         </div>
       )}
 
-      <p className="text-xs text-muted-foreground">
-        <Link href="/science/" className="underline underline-offset-4">
+      <p className="meta text-text-3">
+        <Link href="/science/" className="link">
           Откуда взяты формулировки
         </Link>
       </p>

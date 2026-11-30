@@ -14,10 +14,10 @@ export const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
       type={type}
       aria-pressed={active}
       className={cn(
-        'inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors',
+        'tap inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-sm transition-colors duration-150',
         active
-          ? 'border-primary bg-primary/15 text-primary'
-          : 'border-border bg-secondary/40 text-muted-foreground hover:text-foreground',
+          ? 'border-primary bg-primary/10 text-primary'
+          : 'border-border-strong bg-transparent text-text-2 hover:border-border-strong hover:bg-accent hover:text-foreground active:bg-accent/70',
         className,
       )}
       {...props}

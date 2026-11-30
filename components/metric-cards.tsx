@@ -15,9 +15,9 @@ function Metric({
 }) {
   return (
     <div className="flex flex-col gap-2 px-1 py-4 sm:px-2">
-      <p className="eyebrow text-muted-foreground">{label}</p>
+      <p className="eyebrow text-text-2">{label}</p>
       <p className="display text-3xl font-semibold tabular sm:text-4xl">{value}</p>
-      <p className="text-xs leading-relaxed text-muted-foreground">{hint}</p>
+      <p className="text-xs leading-relaxed text-text-2">{hint}</p>
     </div>
   );
 }
@@ -29,7 +29,7 @@ export function MetricCards({ metrics }: { metrics: Metrics }) {
 
   const trendValue =
     trend === null ? (
-      <span className="text-muted-foreground">—</span>
+      <span className="text-text-2">—</span>
     ) : trend.direction === 'up' ? (
       <span className="flex items-center gap-1">
         <ArrowUpRight className="h-5 w-5" aria-hidden />×{num(trend.ratio)}

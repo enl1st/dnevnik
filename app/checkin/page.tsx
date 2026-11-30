@@ -30,7 +30,7 @@ function SliderRow({
     <div className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between gap-3">
         <Label>{label}</Label>
-        <span className="text-sm tabular text-muted-foreground">{value} / 5</span>
+        <span className="text-sm tabular text-text-2">{value} / 5</span>
       </div>
       <Slider
         min={1}
@@ -40,7 +40,7 @@ function SliderRow({
         onValueChange={(values) => onChange(values[0] as Mood)}
         aria-label={label}
       />
-      <div className="flex justify-between text-xs text-muted-foreground">
+      <div className="flex justify-between meta text-text-3">
         <span>{low}</span>
         <span>{high}</span>
       </div>
@@ -75,16 +75,16 @@ export default function CheckinPage() {
   };
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="stack">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Недельный чек-ин</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <h1 className="page-title">Недельный чек-ин</h1>
+        <p className="mt-1 body-text">
           Неделя с {formatDayLong(weekStart)}. Три вопроса, десять секунд. Это единственный способ
           заметить дистресс, который не виден по числам.
         </p>
       </div>
 
-      <Card className="flex flex-col gap-6 p-4">
+      <Card className="flex flex-col gap-6 p-5">
         <SliderRow
           label={CHECKIN_QUESTIONS.control.title}
           low={CHECKIN_QUESTIONS.control.low}

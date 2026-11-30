@@ -47,28 +47,30 @@ export default function HistoryPage() {
   if (!vault) return null;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">История</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <h1 className="page-title">История</h1>
+        <p className="mt-1 body-text">
           {vault.entries.length} {pluralRu(vault.entries.length, 'запись', 'записи', 'записей')}. Любую
           можно изменить или удалить.
         </p>
       </div>
 
       {groups.length === 0 ? (
-        <Card className="p-5">
-          <p className="text-sm text-muted-foreground">Записей пока нет.</p>
-          <Button asChild className="mt-3" size="sm">
+        <Card className="p-6">
+          <p className="eyebrow">Пусто</p>
+          <h2 className="section-title mt-2">Записей пока нет</h2>
+          <p className="body-text mt-2">Первая запись займёт меньше пятнадцати секунд.</p>
+          <Button asChild className="mt-4">
             <Link href="/log/">Сделать первую</Link>
           </Button>
         </Card>
       ) : null}
 
-      <div className="flex flex-col gap-5">
+      <div className="stack">
         {groups.map(([day, entries]) => (
           <section key={day} className="flex flex-col gap-2">
-            <h2 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <h2 className="text-xs font-medium uppercase tracking-wide text-text-2">
               {formatDayLong(day)}
             </h2>
             {entries.map((entry) => (
@@ -76,30 +78,30 @@ export default function HistoryPage() {
                 key={entry.id}
                 type="button"
                 onClick={() => setEditing(entry)}
-                className="flex w-full items-start gap-3 rounded-lg border border-border bg-card p-3 text-left transition-colors hover:bg-accent"
+                className="tap flex w-full items-start gap-4 border-b border-border py-3 text-left transition-colors duration-150 hover:bg-accent/40 active:bg-accent/70"
               >
-                <span className="w-12 shrink-0 pt-0.5 text-sm tabular text-muted-foreground">
+                <span className="w-12 shrink-0 pt-0.5 text-sm tabular text-text-2">
                   {formatTime(entry.at)}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                     {entry.durationMin != null ? <span>{entry.durationMin} мин</span> : null}
                     {entry.orgasm ? <span className="text-primary">оргазм</span> : null}
-                    {entry.porn ? <span className="text-muted-foreground">порно</span> : null}
-                    {entry.regret ? <span className="text-amber-300">сожаление</span> : null}
+                    {entry.porn ? <span className="text-text-2">порно</span> : null}
+                    {entry.regret ? <span className="text-warning">сожаление</span> : null}
                   </span>
                   {entry.triggers.length > 0 ? (
-                    <span className="mt-1 block text-xs text-muted-foreground">
+                    <span className="mt-1 block meta text-text-3">
                       {entry.triggers.map((trigger) => TRIGGER_LABELS[trigger]).join(' · ')}
                     </span>
                   ) : null}
                   {entry.note ? (
-                    <span className="mt-1 block truncate text-xs text-muted-foreground">
+                    <span className="mt-1 block truncate meta text-text-3">
                       {entry.note}
                     </span>
                   ) : null}
                 </span>
-                <Pencil className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                <Pencil className="mt-0.5 h-4 w-4 shrink-0 text-text-2" aria-hidden />
               </button>
             ))}
           </section>

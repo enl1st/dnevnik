@@ -85,13 +85,13 @@ export function LockScreen() {
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center px-6 py-10">
-      <div className="w-full max-w-xs">
-        <div className="mb-8 flex flex-col items-center gap-2 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card">
+      <div className="w-full max-w-sm">
+        <div className="mb-10 flex flex-col items-center gap-3 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-md border border-border bg-[hsl(var(--surface-1))]">
             <ShieldCheck className="h-5 w-5 text-primary" aria-hidden />
           </div>
-          <h1 className="text-lg font-semibold">Заблокировано</h1>
-          <p className="text-sm text-muted-foreground">Введи PIN, чтобы открыть дневник</p>
+          <h1 className="display text-2xl">Заблокировано</h1>
+          <p className="body-text text-center">Введи PIN, чтобы открыть дневник</p>
         </div>
 
         <div className="mb-6 flex justify-center gap-2" aria-label={`Введено ${pin.length} цифр`}>
@@ -115,7 +115,7 @@ export function LockScreen() {
               key={digit}
               type="button"
               onClick={() => press(digit)}
-              className="h-14 rounded-xl border border-border bg-card text-xl font-medium tabular transition-colors hover:bg-accent active:scale-[0.98]"
+              className="tap h-14 rounded-md border border-border bg-[hsl(var(--surface-1))] text-xl font-medium num transition-colors duration-150 hover:bg-accent active:bg-accent/70"
             >
               {digit}
             </button>
@@ -123,7 +123,7 @@ export function LockScreen() {
           <button
             type="button"
             onClick={() => setPin((p) => p.slice(0, -1))}
-            className="flex h-14 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition-colors hover:bg-accent"
+            className="tap flex h-14 items-center justify-center rounded-md border border-border bg-[hsl(var(--surface-1))] text-text-2 transition-colors duration-150 hover:bg-accent active:bg-accent/70"
             aria-label="Удалить цифру"
           >
             <Delete className="h-5 w-5" />
@@ -131,7 +131,7 @@ export function LockScreen() {
           <button
             type="button"
             onClick={() => press('0')}
-            className="h-14 rounded-xl border border-border bg-card text-xl font-medium tabular transition-colors hover:bg-accent active:scale-[0.98]"
+            className="tap h-14 rounded-md border border-border bg-[hsl(var(--surface-1))] text-xl font-medium num transition-colors duration-150 hover:bg-accent active:bg-accent/70"
           >
             0
           </button>
@@ -139,7 +139,7 @@ export function LockScreen() {
             type="button"
             onClick={() => void submit()}
             disabled={pin.length < 4 || busy || cooldownLeft > 0}
-            className="h-14 rounded-xl text-base"
+            className="h-14 rounded-md text-base"
           >
             Войти
           </Button>
@@ -160,7 +160,7 @@ export function LockScreen() {
         <button
           type="button"
           onClick={() => setWipeOpen(true)}
-          className="mt-6 w-full text-center text-xs text-muted-foreground underline-offset-4 hover:underline"
+          className="link mt-6 w-full text-center"
         >
           Забыл PIN
         </button>

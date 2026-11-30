@@ -29,8 +29,8 @@ function ChartTooltip({
   if (!active || !payload || payload.length === 0) return null;
   const value = payload[0]?.value ?? 0;
   return (
-    <div className="rounded-md border border-border bg-card px-2.5 py-1.5 text-xs shadow-lg">
-      <p className="text-muted-foreground">{label}</p>
+    <div className="rounded-md border border-border bg-card px-2.5 py-1.5 text-xs ">
+      <p className="text-text-2">{label}</p>
       <p className="tabular text-foreground">{num(value, 1)} в неделю</p>
     </div>
   );

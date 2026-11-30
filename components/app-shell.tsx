@@ -38,7 +38,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Link href="/today/" className="display text-2xl font-semibold">
           {APP_NAME}
         </Link>
-        <p className="eyebrow mt-2 text-muted-foreground">Личный выпуск · 18+</p>
+        <p className="eyebrow mt-2 text-text-2">Личный выпуск · 18+</p>
         <div className="my-8 border-t border-border" />
         <nav aria-label="Основная навигация" className="flex flex-col gap-1">
           {TABS.filter((t) => !t.primary).map((tab, i) => {
@@ -51,10 +51,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'group flex items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors',
-                  active ? 'bg-accent text-foreground' : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
+                  active ? 'bg-accent text-foreground' : 'text-text-2 hover:bg-accent/60 hover:text-foreground',
                 )}
               >
-                <span className="eyebrow w-4 text-muted-foreground/70">0{i + 1}</span>
+                <span className="eyebrow w-4 text-text-2/70">0{i + 1}</span>
                 <Icon className="h-4 w-4" aria-hidden />
                 {tab.label}
               </Link>
@@ -70,13 +70,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
         </nav>
         <div className="mt-auto flex flex-col gap-3 border-t border-border pt-5">
-          <Link href="/science/" className="text-xs text-muted-foreground hover:text-foreground">
+          <Link href="/science/" className="text-xs text-text-2 hover:text-foreground">
             Откуда цифры
           </Link>
           <button
             type="button"
             onClick={lock}
-            className="flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground"
+            className="flex items-center gap-2 text-xs text-text-2 hover:text-foreground"
           >
             <Lock className="h-3.5 w-3.5" aria-hidden />
             Закрыть дневник
@@ -97,7 +97,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={lock}
                 aria-label="Закрыть дневник"
-                className="tap flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                className="tap flex h-9 w-9 items-center justify-center rounded-md text-text-2 transition-colors hover:bg-accent hover:text-foreground"
               >
                 <Lock className="h-4 w-4" aria-hidden />
               </button>
@@ -135,7 +135,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     >
                       <Icon className="h-5 w-5" aria-hidden />
                     </span>
-                    <span className="text-[11px] text-muted-foreground">{tab.label}</span>
+                    <span className="text-[11px] text-text-2">{tab.label}</span>
                   </Link>
                 );
               }
@@ -146,7 +146,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   aria-current={active ? 'page' : undefined}
                   className={cn(
                     'tap flex flex-col items-center gap-1 py-2 text-[11px] transition-colors',
-                    active ? 'text-foreground' : 'text-muted-foreground',
+                    active ? 'text-foreground' : 'text-text-2',
                   )}
                 >
                   <span className="relative flex h-8 w-8 items-center justify-center">
