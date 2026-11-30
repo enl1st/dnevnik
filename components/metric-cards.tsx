@@ -47,7 +47,7 @@ export function MetricCards({ metrics }: { metrics: Metrics }) {
     );
 
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div data-aos="fade-up" className="grid grid-cols-2 gap-3">
       <Metric
         label="В неделю"
         value={perWeek === null ? '—' : num(perWeek)}

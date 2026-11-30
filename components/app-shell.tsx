@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { CalendarDays, History, LineChart, Lock, Plus, Settings } from 'lucide-react';
 import { useVault } from '@/store/vault';
 import { APP_NAME } from '@/lib/copy';
+import { ThemeToggle } from './theme-toggle';
 import { cn } from '@/lib/utils';
 
 const TABS = [
@@ -30,9 +31,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-2xl items-center justify-between px-4">
-          <Link href="/today/" className="text-sm font-medium tracking-wide text-muted-foreground">
+          <Link href="/today/" className="flex items-center gap-2 text-sm font-medium tracking-wide text-muted-foreground">
+            <i data-lucide="book-open" className="h-4 w-4 text-primary" aria-hidden="true" />
             {APP_NAME}
           </Link>
+          <div className="flex items-center gap-1">
+          <ThemeToggle />
           <button
             type="button"
             onClick={lock}
@@ -41,6 +45,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Lock className="h-4 w-4" aria-hidden />
             Закрыть
           </button>
+          </div>
         </div>
       </header>
 

@@ -17,7 +17,7 @@ import { WEEKDAYS_SHORT, formatDayLong, num, signed } from '@/lib/format';
 import { GOAL_DISCLAIMER } from '@/lib/copy';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Heatmap } from '@/components/heatmap';
 import { FrequencyChart } from '@/components/frequency-chart';
 import { MetricCards } from '@/components/metric-cards';
@@ -59,7 +59,7 @@ export default function TodayPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-end justify-between gap-3">
+      <div data-hero className="flex items-end justify-between gap-3">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
             {WEEKDAYS_SHORT[weekdayIndex(today)]}
@@ -76,7 +76,7 @@ export default function TodayPage() {
       </div>
 
       {vault.entries.length === 0 ? (
-        <Card className="overflow-hidden p-0">
+        <Card data-aos="fade-up" className="animate__animated animate__fadeIn overflow-hidden p-0">
           <div className="bg-gradient-to-br from-primary/12 via-transparent to-transparent p-5">
             <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-primary">Первый шаг</p>
             <h2 className="mt-2 text-lg font-semibold tracking-tight">Начни с одной записи</h2>
@@ -95,7 +95,7 @@ export default function TodayPage() {
       ) : null}
 
       {(goal === 'decrease' || goal === 'increase') && target ? (
-        <Card className="p-4">
+        <Card data-aos="fade-up" className="p-4">
           <div className="flex items-baseline justify-between gap-3">
             <p className="text-sm text-muted-foreground">Твоя цель</p>
             <p className="text-sm tabular">
@@ -112,7 +112,7 @@ export default function TodayPage() {
         </Card>
       ) : null}
 
-      <Card className="p-4">
+      <Card data-aos="fade-up" className="p-4">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-medium">Последние 90 дней</h2>
           <Link href="/history/" className="text-xs text-muted-foreground hover:text-foreground">
@@ -124,7 +124,7 @@ export default function TodayPage() {
 
       <MetricCards metrics={view.metrics} />
 
-      <Card className="p-4">
+      <Card data-aos="fade-up" className="p-4">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-medium">Частота</h2>
           <Tabs value={String(windowDays)} onValueChange={(value) => setWindowDays(Number(value))}>
@@ -133,6 +133,9 @@ export default function TodayPage() {
               <TabsTrigger value="30">30 дн</TabsTrigger>
               <TabsTrigger value="90">90 дн</TabsTrigger>
             </TabsList>
+            <TabsContent value="7" className="sr-only" />
+            <TabsContent value="30" className="sr-only" />
+            <TabsContent value="90" className="sr-only" />
           </Tabs>
         </div>
         <FrequencyChart data={view.series} baseline={view.metrics.baselinePerWeek} />

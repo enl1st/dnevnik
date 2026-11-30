@@ -2,33 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   Дневник — тёплый «журнальный» интерфейс.
+   Светлая тема по умолчанию в :root, тёмная включается классом .dark
+   на <html>. Переключатель сохраняет выбор в localStorage.
+   ============================================================ */
+
 @layer base {
   :root {
-    /* Тёплый, спокойный «журнал»: без неонового зелёного и без SaaS-блеска. */
-    --background: 30 8% 7%;
-    --foreground: 36 18% 92%;
-    --card: 30 7% 10%;
-    --card-foreground: 36 18% 92%;
-    --popover: 30 8% 11%;
-    --popover-foreground: 36 18% 92%;
-    --primary: 34 52% 60%;
-    --primary-foreground: 30 18% 10%;
-    --secondary: 30 6% 14%;
-    --secondary-foreground: 36 14% 90%;
-    --muted: 30 6% 13%;
-    --muted-foreground: 32 8% 63%;
-    --accent: 30 8% 17%;
-    --accent-foreground: 36 14% 90%;
-    --destructive: 4 58% 56%;
+    --background: 36 30% 96%;
+    --foreground: 28 22% 14%;
+    --card: 36 26% 99%;
+    --card-foreground: 28 22% 14%;
+    --popover: 36 28% 98%;
+    --popover-foreground: 28 22% 14%;
+    --primary: 22 62% 42%;
+    --primary-foreground: 36 40% 98%;
+    --secondary: 32 18% 90%;
+    --secondary-foreground: 28 20% 18%;
+    --muted: 32 16% 88%;
+    --muted-foreground: 28 10% 42%;
+    --accent: 32 20% 85%;
+    --accent-foreground: 28 20% 16%;
+    --destructive: 2 62% 48%;
     --destructive-foreground: 0 0% 100%;
-    --border: 30 7% 18%;
-    --input: 30 8% 20%;
-    --ring: 34 52% 60%;
+    --border: 30 16% 82%;
+    --input: 30 14% 78%;
+    --ring: 22 62% 42%;
     --radius: 1rem;
-    --chart-1: 34 52% 60%;
-    --chart-2: 18 45% 58%;
-    --chart-3: 165 28% 52%;
-    --chart-4: 210 18% 58%;
+    --chart-1: 22 62% 44%;
+    --chart-2: 168 34% 38%;
+    --chart-3: 205 46% 46%;
+    --chart-4: 280 30% 52%;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 30 9% 8%;
+    --foreground: 36 18% 92%;
+    --card: 30 8% 11%;
+    --card-foreground: 36 18% 92%;
+    --popover: 30 9% 12%;
+    --popover-foreground: 36 18% 92%;
+    --primary: 28 64% 60%;
+    --primary-foreground: 30 20% 10%;
+    --secondary: 30 7% 15%;
+    --secondary-foreground: 36 14% 90%;
+    --muted: 30 7% 14%;
+    --muted-foreground: 32 9% 64%;
+    --accent: 30 8% 18%;
+    --accent-foreground: 36 14% 90%;
+    --destructive: 4 58% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 7% 19%;
+    --input: 30 8% 22%;
+    --ring: 28 64% 60%;
+    --chart-1: 28 64% 60%;
+    --chart-2: 168 30% 52%;
+    --chart-3: 205 40% 58%;
+    --chart-4: 280 26% 62%;
     color-scheme: dark;
   }
 
@@ -41,15 +73,19 @@
     height: 100%;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
     text-rendering: optimizeLegibility;
-    font-family:
-      ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica,
-      Arial, sans-serif;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, sans-serif;
     font-feature-settings: 'cv11' 1, 'ss01' 1;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   :focus-visible {
@@ -57,38 +93,41 @@
   }
 
   ::selection {
-    background: hsl(var(--primary) / 0.32);
+    background: hsl(var(--primary) / 0.28);
   }
 
-  /* Плавный скролл, но только если пользователь не просил reduced-motion. */
-  html {
-    scroll-behavior: smooth;
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
   }
 }
 
 @layer components {
-  /* Карточка: мягкая граница + лёгкая тень, чтобы слои не сливались. */
   .app-card {
-    @apply border border-border/70 bg-card;
-    box-shadow:
-      0 1px 0 0 hsl(0 0% 100% / 0.02),
-      0 8px 24px -12px hsl(0 0% 0% / 0.6);
+    @apply rounded-2xl border border-border/70 bg-card text-card-foreground;
+    box-shadow: 0 1px 2px hsl(28 20% 10% / 0.04), 0 12px 32px -20px hsl(28 20% 10% / 0.35);
+  }
+  .dark .app-card {
+    box-shadow: 0 1px 0 0 hsl(0 0% 100% / 0.02), 0 12px 30px -18px hsl(0 0% 0% / 0.7);
   }
 
-  /* Крупный, читаемый заголовок экрана. */
   .screen-title {
-    @apply text-xl font-semibold tracking-tight;
+    @apply text-2xl font-semibold tracking-tight;
   }
 
-  /* Подзаголовок экрана. */
   .screen-sub {
-    @apply text-sm text-muted-foreground;
+    @apply text-sm leading-relaxed text-muted-foreground;
   }
 
-  /* Крупная, тappable цель действия. */
   .tap {
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
+  }
+
+  /* Аккуратная сетка для карт — ритм и воздух. */
+  .section-stack {
+    @apply flex flex-col gap-5;
   }
 }
 
@@ -100,7 +139,6 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
-
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -111,7 +149,11 @@
   }
 }
 
+/* AOS и GSAP работают только когда пользователь не просил меньше движения. */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
@@ -119,5 +161,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
