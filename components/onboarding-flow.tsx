@@ -118,7 +118,7 @@ export function OnboardingFlow() {
                 </div>
               </Card>
 
-              <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border bg-card p-4">
+              <label className="flex cursor-pointer items-start gap-3 rounded-md border border-border bg-card p-4">
                 <input
                   type="checkbox"
                   checked={ageOk}
@@ -151,7 +151,7 @@ export function OnboardingFlow() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setGoal(key)}
-                      className={`flex items-start justify-between gap-3 rounded-lg border p-4 text-left transition-colors ${
+                      className={`flex items-start justify-between gap-3 rounded-md border p-4 text-left transition-colors ${
                         active
                           ? 'border-primary bg-primary/10'
                           : 'border-border bg-card hover:bg-accent'
@@ -170,7 +170,7 @@ export function OnboardingFlow() {
               </div>
 
               {needsTarget ? (
-                <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
+                <div className="flex flex-col gap-3 rounded-md border border-border bg-card p-4">
                   <div className="flex items-center justify-between gap-3">
                     <Label htmlFor="target">Сколько раз в неделю — твоя цель</Label>
                     <Input
@@ -229,7 +229,7 @@ export function OnboardingFlow() {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
+              <div className="flex flex-col gap-3 rounded-md border border-border bg-card p-4">
                 <div className="flex flex-col gap-1.5">
                   <Label htmlFor="pin">PIN (4–8 цифр)</Label>
                   <Input

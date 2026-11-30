@@ -245,7 +245,7 @@ export function EntryForm({ initial, submitLabel = 'Сохранить', onSubmi
         </div>
       </div>
 
-      <div className="rounded-lg border border-border bg-card px-4 py-3">
+      <div className="rounded-md border border-border bg-card px-4 py-3">
         <Row label="Сожалею после" hint="Сигнал, а не оценка. Помогает заметить паттерн">
           <Switch checked={regret} onCheckedChange={setRegret} aria-label="Сожалею после" />
         </Row>
@@ -262,7 +262,7 @@ export function EntryForm({ initial, submitLabel = 'Сохранить', onSubmi
         />
       </div>
 
-      <div className="sticky bottom-20 flex gap-2 bg-background/80 py-2 backdrop-blur">
+      <div className="flex gap-2 pt-2">
         {onCancel ? (
           <Button type="button" variant="ghost" onClick={onCancel}>
             Отмена

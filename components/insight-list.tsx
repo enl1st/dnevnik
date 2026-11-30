@@ -40,7 +40,7 @@ export function InsightList({
         return (
           <Card key={insight.id} className="p-5">
             <div className="flex items-start gap-3">
-              <span className={cn('mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary/70', meta.tone)}>
+              <span className={cn('mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[hsl(var(--surface-2))]', meta.tone)}>
                 <Icon className="h-4 w-4" aria-hidden />
               </span>
               <div className="min-w-0 flex-1">

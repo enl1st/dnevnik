@@ -37,7 +37,7 @@ const DialogContent = React.forwardRef<
         variant === 'center' &&
           'left-1/2 top-1/2 max-h-[85vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-md p-6',
         variant === 'sheet' &&
-          'inset-x-0 bottom-0 max-h-[92vh] overflow-y-auto rounded-t-lg p-6 safe-bottom',
+          'inset-x-0 bottom-0 max-h-[92vh] overflow-y-auto rounded-t-md p-6 safe-bottom',
         className,
       )}
       {...props}

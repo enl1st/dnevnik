@@ -28,7 +28,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={dark ? 'Включить светлую тему' : 'Включить тёмную тему'}
       title={dark ? 'Светлая тема' : 'Тёмная тема'}
-      className="tap flex h-9 w-9 items-center justify-center rounded-lg text-text-2 transition-colors hover:bg-accent hover:text-foreground"
+      className="tap flex h-9 w-9 items-center justify-center rounded-md text-text-2 transition-colors hover:bg-accent hover:text-foreground"
     >
       {dark ? <Sun className="h-4 w-4" aria-hidden /> : <Moon className="h-4 w-4" aria-hidden />}
     </button>

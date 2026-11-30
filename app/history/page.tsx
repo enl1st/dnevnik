@@ -2,13 +2,14 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Pencil, Trash2 } from 'lucide-react';
+import { Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import type { Entry } from '@/lib/types';
 import { useVault } from '@/store/vault';
 import { formatDayLong, formatTime, pluralRu } from '@/lib/format';
 import { TRIGGER_LABELS } from '@/lib/copy';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import {
   Dialog,
   DialogContent,
@@ -26,6 +27,7 @@ export default function HistoryPage() {
 
   const [editing, setEditing] = useState<Entry | null>(null);
   const [deleted, setDeleted] = useState<Entry | null>(null);
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     if (!deleted) return;
@@ -33,36 +35,87 @@ export default function HistoryPage() {
     return () => clearTimeout(timer);
   }, [deleted]);
 
+  const filtered = useMemo(() => {
+    const sorted = [...(vault?.entries ?? [])].sort((a, b) => b.at - a.at);
+    const q = query.trim().toLowerCase();
+    if (!q) return sorted;
+    return sorted.filter((entry) => {
+      const hay = [
+        entry.note,
+        entry.localDate,
+        formatDayLong(entry.localDate),
+        formatTime(entry.at),
+        ...entry.triggers.map((t) => TRIGGER_LABELS[t]),
+        entry.porn ? 'порно' : '',
+        entry.orgasm ? 'оргазм' : '',
+        entry.regret ? 'сожаление' : '',
+      ]
+        .join(' ')
+        .toLowerCase();
+      return hay.includes(q);
+    });
+  }, [vault?.entries, query]);
+
   const groups = useMemo(() => {
     const map = new Map<string, Entry[]>();
-    const sorted = [...(vault?.entries ?? [])].sort((a, b) => b.at - a.at);
-    for (const entry of sorted) {
+    for (const entry of filtered) {
       const list = map.get(entry.localDate) ?? [];
       list.push(entry);
       map.set(entry.localDate, list);
     }
     return [...map.entries()];
-  }, [vault?.entries]);
+  }, [filtered]);
 
   if (!vault) return null;
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="page-title">История</h1>
-        <p className="mt-1 body-text">
-          {vault.entries.length} {pluralRu(vault.entries.length, 'запись', 'записи', 'записей')}. Любую
-          можно изменить или удалить.
-        </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="eyebrow">Записи</p>
+          <h1 className="page-title mt-2">История</h1>
+          <p className="mt-2 body-text">
+            {vault.entries.length} {pluralRu(vault.entries.length, 'запись', 'записи', 'записей')}.
+            Любую можно изменить или удалить.
+          </p>
+        </div>
+        <Button asChild className="self-start sm:self-auto">
+          <Link href="/log/">
+            <Plus className="h-4 w-4" aria-hidden />
+            Записать
+          </Link>
+        </Button>
       </div>
 
-      {groups.length === 0 ? (
+      {vault.entries.length > 0 ? (
+        <div className="relative max-w-sm">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-3" aria-hidden />
+          <Input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Поиск по заметке, триггеру, дате"
+            aria-label="Поиск по записям"
+            className="pl-9"
+          />
+        </div>
+      ) : null}
+
+      {vault.entries.length === 0 ? (
         <Card className="p-6">
           <p className="eyebrow">Пусто</p>
           <h2 className="section-title mt-2">Записей пока нет</h2>
           <p className="body-text mt-2">Первая запись займёт меньше пятнадцати секунд.</p>
           <Button asChild className="mt-4">
             <Link href="/log/">Сделать первую</Link>
+          </Button>
+        </Card>
+      ) : groups.length === 0 ? (
+        <Card className="p-6">
+          <p className="eyebrow">Ничего не найдено</p>
+          <h2 className="section-title mt-2">По запросу пусто</h2>
+          <p className="body-text mt-2">Попробуй другой запрос или очисти поиск.</p>
+          <Button variant="secondary" className="mt-4" onClick={() => setQuery('')}>
+            Очистить поиск
           </Button>
         </Card>
       ) : null}
