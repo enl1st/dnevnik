@@ -3,167 +3,126 @@
 @tailwind utilities;
 
 /* ============================================================
-   Дневник — тёплый «журнальный» интерфейс.
-   Светлая тема по умолчанию в :root, тёмная включается классом .dark
-   на <html>. Переключатель сохраняет выбор в localStorage.
+   ДНЕВНИК — редизайн 4. Редакционная «тетрадь».
+   Серфовые заголовки, волосяные линии, воздух, ни одного неона.
    ============================================================ */
 
 @layer base {
   :root {
-    --background: 36 30% 96%;
-    --foreground: 28 22% 14%;
-    --card: 36 26% 99%;
-    --card-foreground: 28 22% 14%;
-    --popover: 36 28% 98%;
-    --popover-foreground: 28 22% 14%;
-    --primary: 22 62% 42%;
-    --primary-foreground: 36 40% 98%;
-    --secondary: 32 18% 90%;
-    --secondary-foreground: 28 20% 18%;
-    --muted: 32 16% 88%;
-    --muted-foreground: 28 10% 42%;
-    --accent: 32 20% 85%;
-    --accent-foreground: 28 20% 16%;
-    --destructive: 2 62% 48%;
+    --background: 38 34% 95%;
+    --foreground: 26 18% 13%;
+    --card: 40 30% 98%;
+    --card-foreground: 26 18% 13%;
+    --popover: 40 30% 98%;
+    --popover-foreground: 26 18% 13%;
+    --primary: 28 68% 34%;
+    --primary-foreground: 40 34% 97%;
+    --secondary: 36 20% 89%;
+    --secondary-foreground: 26 18% 16%;
+    --muted: 36 18% 87%;
+    --muted-foreground: 26 10% 40%;
+    --accent: 34 30% 84%;
+    --accent-foreground: 26 18% 14%;
+    --destructive: 4 58% 46%;
     --destructive-foreground: 0 0% 100%;
-    --border: 30 16% 82%;
-    --input: 30 14% 78%;
-    --ring: 22 62% 42%;
-    --radius: 1rem;
-    --chart-1: 22 62% 44%;
-    --chart-2: 168 34% 38%;
-    --chart-3: 205 46% 46%;
-    --chart-4: 280 30% 52%;
+    --border: 32 14% 83%;
+    --input: 32 12% 80%;
+    --ring: 28 68% 34%;
+    --radius: 0.5rem;
+    --chart-1: 28 68% 38%;
+    --chart-2: 200 44% 40%;
+    --chart-3: 12 48% 48%;
+    --chart-4: 268 24% 48%;
+    --font-display: Georgia, 'Times New Roman', 'PT Serif', serif;
     color-scheme: light;
   }
 
   .dark {
-    --background: 30 9% 8%;
-    --foreground: 36 18% 92%;
-    --card: 30 8% 11%;
-    --card-foreground: 36 18% 92%;
-    --popover: 30 9% 12%;
-    --popover-foreground: 36 18% 92%;
-    --primary: 28 64% 60%;
-    --primary-foreground: 30 20% 10%;
-    --secondary: 30 7% 15%;
-    --secondary-foreground: 36 14% 90%;
-    --muted: 30 7% 14%;
-    --muted-foreground: 32 9% 64%;
-    --accent: 30 8% 18%;
-    --accent-foreground: 36 14% 90%;
-    --destructive: 4 58% 58%;
+    --background: 26 12% 8%;
+    --foreground: 38 16% 90%;
+    --card: 26 11% 11%;
+    --card-foreground: 38 16% 90%;
+    --popover: 26 11% 12%;
+    --popover-foreground: 38 16% 90%;
+    --primary: 32 74% 62%;
+    --primary-foreground: 26 16% 8%;
+    --secondary: 26 9% 16%;
+    --secondary-foreground: 38 14% 88%;
+    --muted: 26 9% 15%;
+    --muted-foreground: 36 9% 62%;
+    --accent: 26 10% 19%;
+    --accent-foreground: 38 14% 88%;
+    --destructive: 4 56% 58%;
     --destructive-foreground: 0 0% 100%;
-    --border: 30 7% 19%;
-    --input: 30 8% 22%;
-    --ring: 28 64% 60%;
-    --chart-1: 28 64% 60%;
-    --chart-2: 168 30% 52%;
-    --chart-3: 205 40% 58%;
-    --chart-4: 280 26% 62%;
+    --border: 28 8% 22%;
+    --input: 28 9% 25%;
+    --ring: 32 74% 62%;
+    --chart-1: 32 74% 62%;
+    --chart-2: 198 38% 58%;
+    --chart-3: 12 44% 58%;
+    --chart-4: 268 20% 62%;
     color-scheme: dark;
   }
 
-  * {
-    @apply border-border;
-  }
-
-  html,
-  body {
-    height: 100%;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
+  * { @apply border-border; }
+  html, body { height: 100%; }
+  html { scroll-behavior: smooth; }
 
   body {
     @apply bg-background text-foreground antialiased;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
-    text-rendering: optimizeLegibility;
-    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
-      'Helvetica Neue', Arial, sans-serif;
-    font-feature-settings: 'cv11' 1, 'ss01' 1;
-    transition: background-color 220ms ease, color 220ms ease;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
   :focus-visible {
     @apply outline-none ring-2 ring-ring/70 ring-offset-2 ring-offset-background;
   }
-
-  ::selection {
-    background: hsl(var(--primary) / 0.28);
-  }
-
-  h1,
-  h2,
-  h3 {
-    letter-spacing: -0.02em;
-  }
+  ::selection { background: hsl(var(--primary) / 0.22); }
 }
 
 @layer components {
-  .app-card {
-    @apply rounded-2xl border border-border/70 bg-card text-card-foreground;
-    box-shadow: 0 1px 2px hsl(28 20% 10% / 0.04), 0 12px 32px -20px hsl(28 20% 10% / 0.35);
-  }
-  .dark .app-card {
-    box-shadow: 0 1px 0 0 hsl(0 0% 100% / 0.02), 0 12px 30px -18px hsl(0 0% 0% / 0.7);
-  }
-
-  .screen-title {
-    @apply text-2xl font-semibold tracking-tight;
+  /* Заголовок с характером — серф, крупный кегль, плотный интерлиньяж. */
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
   }
 
-  .screen-sub {
-    @apply text-sm leading-relaxed text-muted-foreground;
+  /* Маленькая «шапка» раздела: капитель + трекинг. */
+  .eyebrow {
+    @apply text-[10px] font-semibold uppercase;
+    letter-spacing: 0.18em;
   }
 
-  .tap {
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
+  .hairline {
+    @apply border-b border-border;
   }
 
-  /* Аккуратная сетка для карт — ритм и воздух. */
-  .section-stack {
-    @apply flex flex-col gap-5;
+  .paper {
+    @apply bg-card;
+    border: 1px solid hsl(var(--border));
   }
+
+  .tap { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .section-stack { @apply flex flex-col gap-6; }
 }
 
 @layer utilities {
-  .safe-bottom {
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
-  }
-
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .tabular {
-    font-variant-numeric: tabular-nums;
-  }
+  .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem); }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .tabular { font-variant-numeric: tabular-nums; }
 }
 
-/* AOS и GSAP работают только когда пользователь не просил меньше движения. */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  [data-aos] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
+  [data-aos] { opacity: 1 !important; transform: none !important; }
 }

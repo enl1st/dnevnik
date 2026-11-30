@@ -3,7 +3,6 @@
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
 import type { Metrics } from '@/lib/metrics';
 import { num, pluralRu } from '@/lib/format';
-import { Card } from './ui/card';
 
 function Metric({
   label,
@@ -15,11 +14,11 @@ function Metric({
   hint: string;
 }) {
   return (
-    <Card className="p-4">
-      <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className="mt-2 text-2xl font-semibold tracking-tight tabular">{value}</p>
-      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{hint}</p>
-    </Card>
+    <div className="flex flex-col gap-2 px-1 py-4 sm:px-2">
+      <p className="eyebrow text-muted-foreground">{label}</p>
+      <p className="display text-3xl font-semibold tabular sm:text-4xl">{value}</p>
+      <p className="text-xs leading-relaxed text-muted-foreground">{hint}</p>
+    </div>
   );
 }
 
@@ -47,44 +46,54 @@ export function MetricCards({ metrics }: { metrics: Metrics }) {
     );
 
   return (
-    <div data-aos="fade-up" className="grid grid-cols-2 gap-3">
-      <Metric
-        label="В неделю"
-        value={perWeek === null ? '—' : num(perWeek)}
-        hint={`за ${metrics.windowDays} ${pluralRu(metrics.windowDays, 'день', 'дня', 'дней')}: ${metrics.inWindow}`}
-      />
-      <Metric
-        label="Твой обычный уровень"
-        value={baseline === null ? '—' : num(baseline)}
-        hint={
-          baseline === null
-            ? 'нужно хотя бы 7 дней наблюдений'
-            : `среднее за ${metrics.baselineDays} ${pluralRu(metrics.baselineDays, 'день', 'дня', 'дней')}`
-        }
-      />
-      <Metric
-        label="Дней без"
-        value={metrics.daysSinceLast === null ? '—' : metrics.daysSinceLast}
-        hint={
-          metrics.total === 0
-            ? 'пока нет записей'
-            : `интервал обычно ${num(metrics.medianIntervalDays ?? 0)} ${pluralRu(
-                metrics.medianIntervalDays ?? 0,
-                'день',
-                'дня',
-                'дней',
-              )}`
-        }
-      />
-      <Metric
-        label="Тренд"
-        value={trendValue}
-        hint={
-          trend === null
-            ? 'мало данных для сравнения'
-            : `14 дней против предыдущих: ${trend.previous} → ${trend.recent}`
-        }
-      />
-    </div>
+    <section data-aos="fade-up" aria-label="Ключевые показатели">
+      <div className="grid grid-cols-2 gap-x-5 border-y border-border sm:gap-x-8">
+        <div className="border-b border-border sm:border-b-0">
+          <Metric
+            label="В неделю"
+            value={perWeek === null ? '—' : num(perWeek)}
+            hint={`за ${metrics.windowDays} ${pluralRu(metrics.windowDays, 'день', 'дня', 'дней')}: ${metrics.inWindow}`}
+          />
+        </div>
+        <div className="border-b border-border sm:border-b-0 sm:border-l sm:pl-5">
+          <Metric
+            label="Твой обычный уровень"
+            value={baseline === null ? '—' : num(baseline)}
+            hint={
+              baseline === null
+                ? 'нужно хотя бы 7 дней наблюдений'
+                : `среднее за ${metrics.baselineDays} ${pluralRu(metrics.baselineDays, 'день', 'дня', 'дней')}`
+            }
+          />
+        </div>
+        <div>
+          <Metric
+            label="Дней без"
+            value={metrics.daysSinceLast === null ? '—' : metrics.daysSinceLast}
+            hint={
+              metrics.total === 0
+                ? 'пока нет записей'
+                : `интервал обычно ${num(metrics.medianIntervalDays ?? 0)} ${pluralRu(
+                    metrics.medianIntervalDays ?? 0,
+                    'день',
+                    'дня',
+                    'дней',
+                  )}`
+            }
+          />
+        </div>
+        <div className="sm:border-l sm:pl-5">
+          <Metric
+            label="Тренд"
+            value={trendValue}
+            hint={
+              trend === null
+                ? 'мало данных для сравнения'
+                : `14 дней против предыдущих: ${trend.previous} → ${trend.recent}`
+            }
+          />
+        </div>
+      </div>
+    </section>
   );
 }
